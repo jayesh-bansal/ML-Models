@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>Flight Price Prediction</h2>
+            </div>
+            <div class="card-body">
+                <p>Estimate the price of a flight ticket based on various factors.</p>
+                <form method="POST" action="/flight">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="airline" class="form-label">Airline</label>
+                            <select class="form-select" id="airline" name="airline" required>
+                                <option value="Indigo">Indigo</option>
+                                <option value="Vistara">Vistara</option>
+                                <option value="Air_India">Air India</option>
+                                <option value="SpiceJet">SpiceJet</option>
+                                <option value="GO_FIRST">GO FIRST</option>
+                                <option value="AirAsia">AirAsia</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="class" class="form-label">Class</label>
+                            <select class="form-select" id="class" name="class" required>
+                                <option value="Economy">Economy</option>
+                                <option value="Business">Business</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="source_city" class="form-label">Source City</label>
+                            <select class="form-select" id="source_city" name="source_city" required>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="destination_city" class="form-label">Destination City</label>
+                            <select class="form-select" id="destination_city" name="destination_city" required>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bangalore">Bangalore</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                                <option value="Chennai">Chennai</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="departure_time" class="form-label">Departure Time</label>
+                            <select class="form-select" id="departure_time" name="departure_time" required>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Night">Night</option>
+                                <option value="Early_Morning">Early Morning</option>
+                                <option value="Late_Night">Late Night</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="arrival_time" class="form-label">Arrival Time</label>
+                            <select class="form-select" id="arrival_time" name="arrival_time" required>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Night">Night</option>
+                                <option value="Early_Morning">Early Morning</option>
+                                <option value="Late_Night">Late Night</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="stops" class="form-label">Stops</label>
+                            <select class="form-select" id="stops" name="stops" required>
+                                <option value="zero">Zero</option>
+                                <option value="one">One</option>
+                                <option value="two_or_more">Two or More</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="duration" class="form-label">Duration (Hours)</label>
+                            <input type="number" step="0.1" class="form-control" id="duration" name="duration" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="days_left" class="form-label">Days Left</label>
+                            <input type="number" class="form-control" id="days_left" name="days_left" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Predict Price</button>
+                </form>
+
+                {% if prediction %}
+                <div class="mt-4 alert alert-info">
+                    <h4>Estimated Price:</h4>
+                    <p>{{ prediction }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

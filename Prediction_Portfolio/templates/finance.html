@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>Financial Customer Classification</h2>
+            </div>
+            <div class="card-body">
+                <p>Predict whether a customer is likely to churn.</p>
+                <form method="POST" action="/finance">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="CreditScore" class="form-label">Credit Score</label>
+                            <input type="number" class="form-control" id="CreditScore" name="CreditScore" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Geography" class="form-label">Geography</label>
+                            <select class="form-select" id="Geography" name="Geography" required>
+                                <option value="France">France</option>
+                                <option value="Germany">Germany</option>
+                                <option value="Spain">Spain</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Gender" class="form-label">Gender</label>
+                            <select class="form-select" id="Gender" name="Gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Age" class="form-label">Age</label>
+                            <input type="number" class="form-control" id="Age" name="Age" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="Tenure" class="form-label">Tenure (Years)</label>
+                            <input type="number" class="form-control" id="Tenure" name="Tenure" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="Balance" class="form-label">Balance</label>
+                            <input type="number" step="0.01" class="form-control" id="Balance" name="Balance" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="NumOfProducts" class="form-label">Number of Products</label>
+                            <input type="number" class="form-control" id="NumOfProducts" name="NumOfProducts" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="EstimatedSalary" class="form-label">Estimated Salary</label>
+                            <input type="number" step="0.01" class="form-control" id="EstimatedSalary"
+                                name="EstimatedSalary" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="HasCrCard" name="HasCrCard"
+                                    value="1">
+                                <label class="form-check-label" for="HasCrCard">Has Credit Card</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="IsActiveMember"
+                                    name="IsActiveMember" value="1">
+                                <label class="form-check-label" for="IsActiveMember">Is Active Member</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Predict Churn</button>
+                </form>
+
+                {% if prediction %}
+                <div class="mt-4 alert alert-info">
+                    <h4>Prediction Result:</h4>
+                    <p>{{ prediction }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

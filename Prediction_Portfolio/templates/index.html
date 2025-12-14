@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Prediction Portfolio</h1>
+    <p>Explore three powerful machine learning models through a unified, interactive interface.</p>
+</div>
+
+<div class="grid">
+    <a href="{{ url_for('flight') }}" class="card glass-panel">
+        <h2>✈️ Price of Flight</h2>
+        <p>Predict flight ticket prices based on airline, source, destination, and duration.</p>
+        <div class="btn">Predict Price</div>
+    </a>
+
+    <a href="{{ url_for('finance') }}" class="card glass-panel">
+        <h2>🏦 Financial Classification</h2>
+        <p>Classify financial institution customers based on banking behaviors and demographics.</p>
+        <div class="btn">Classify Customer</div>
+    </a>
+
+    <a href="{{ url_for('rating') }}" class="card glass-panel">
+        <h2>⭐ Rating Prediction</h2>
+        <p>Predict product or service ratings based on review text and metadata.</p>
+        <div class="btn">Predict Rating</div>
+    </a>
+</div>
+{% endblock %}
